@@ -314,7 +314,38 @@ public class Matrix : IEquatable<Matrix>
         return matrix;
     }
     
+    public static Matrix CreateZeroMatrix(int size)
+    {
+        Matrix matrix = new Matrix(size, size);
+        for (int i = 0; i < size; i++)
+        {
+            for (int j = 0; j < size; j++)
+            {
+                matrix[i, j] = 0;
+            }
+        }
+        return matrix;
+    }
+
+    public static Matrix CreateIdentityMatrix(int size)
+    {
+        Matrix matrix = new Matrix(size, size);
+        for (int i = 0; i < size; i++)
+        {
+            matrix[i, i] = 1;
+        }
+        return matrix;
+    }
     
+    public static Matrix CreateDiagonalMatrix(params double[] values)
+    {
+        Matrix matrix = new Matrix(values.Length, values.Length);
+        for (int i = 0; i < values.Length; i++)
+        {
+            matrix[i, i] = values[i];
+        }
+        return matrix;
+    }
     
     //supporting methods
     private void SwapRows(int row1, int row2)
@@ -379,29 +410,6 @@ public class Matrix : IEquatable<Matrix>
             }
         }
         return -1;
-    }
-    
-    public static Matrix ZeroMatrix(int size)
-    {
-        Matrix matrix = new Matrix(size, size);
-        for (int i = 0; i < size; i++)
-        {
-            for (int j = 0; j < size; j++)
-            {
-                matrix[i, j] = 0;
-            }
-        }
-        return matrix;
-    }
-
-    public static Matrix IdentityMatrix(int size)
-    {
-        Matrix matrix = new Matrix(size, size);
-        for (int i = 0; i < size; i++)
-        {
-            matrix[i, i] = 1;
-        }
-        return matrix;
     }
     
     // not esential methods for developer for checking
