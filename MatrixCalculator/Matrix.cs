@@ -380,6 +380,16 @@ public class Matrix : IEquatable<Matrix>
         }
         return -1;
     }
+
+    public static Matrix IdentityMatrix(int size)
+    {
+        Matrix matrix = new Matrix(size, size);
+        for (int i = 0; i < size; i++)
+        {
+            matrix[i, i] = 1;
+        }
+        return matrix;
+    }
     
     // not esential methods for developer for checking
 
