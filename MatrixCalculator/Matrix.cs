@@ -8,6 +8,11 @@ public class Matrix : IEquatable<Matrix>
     public readonly int Cols;
     private readonly double[,] _data;
     private const double Epsilon = 1e-9;
+    public bool IsSquare => Cols == Rows;
+    public bool IsZero => this == CreateZeroMatrix(this.Rows, this.Cols);
+    public bool IsIdentity => this == CreateIdentityMatrix(this.Rows);
+    public bool IsSymmetric => this == this.GetTransposedMatrix();
+    
     public Matrix(int rows, int cols)
     {
         Rows = rows;
@@ -316,12 +321,12 @@ public class Matrix : IEquatable<Matrix>
         return matrix;
     }
     
-    public static Matrix CreateZeroMatrix(int size)
+    public static Matrix CreateZeroMatrix(int rows, int cols)
     {
-        Matrix matrix = new Matrix(size, size);
-        for (int i = 0; i < size; i++)
+        Matrix matrix = new Matrix(rows, cols);
+        for (int i = 0; i < rows; i++)
         {
-            for (int j = 0; j < size; j++)
+            for (int j = 0; j < cols; j++)
             {
                 matrix[i, j] = 0;
             }
