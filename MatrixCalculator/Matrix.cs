@@ -399,6 +399,16 @@ public class Matrix : IEquatable<Matrix>
         return result;
     }
     
+    public double[] GetCol(int col)
+    {
+        double[] result = new double[Rows];
+        for (int i = 0; i < Rows; i++)
+        {
+            result[i] = this[i, col];
+        }
+        return result;
+    }
+    
     //supporting methods
     private void SwapRows(int row1, int row2)
     {
