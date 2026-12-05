@@ -388,6 +388,16 @@ public class Matrix : IEquatable<Matrix>
         }
         
     }
+
+    public double[] GetRow(int row)
+    {
+        double[] result = new double[Cols];
+        for (int i = 0; i < Cols; i++)
+        {
+            result[i] = this[row, i];
+        }
+        return result;
+    }
     
     //supporting methods
     private void SwapRows(int row1, int row2)
