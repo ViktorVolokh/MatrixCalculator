@@ -1,3 +1,5 @@
+using System.Net.Sockets;
+
 namespace MatrixCalculator;
 
 public class Matrix : IEquatable<Matrix>
@@ -345,6 +347,46 @@ public class Matrix : IEquatable<Matrix>
             matrix[i, i] = values[i];
         }
         return matrix;
+    }
+    public static Matrix CreateRandomMatrix(int rows, int cols, bool wholeNumbers = false)
+    {
+        Matrix matrix = new Matrix(rows, cols);
+        Random random = new Random();
+        switch (wholeNumbers)
+        {
+            case true:
+                int range = 100000000;
+                for (int i = 0; i < rows; i++)
+                {
+                    for (int j = 0; j < cols; j++)
+                    {
+                        
+                        matrix[i, j] = random.Next(-range, range);
+                    }
+                }
+                return matrix;
+            case false:
+                for (int i = 0; i < rows; i++)
+                {
+                    for (int j = 0; j < cols; j++)
+                    {
+                        int sign = 0;
+                        matrix[i, j] = random.NextDouble();
+                        if(random.Next(0, 2) == 1)
+                        {
+                          sign = 1;
+                        }
+                        else
+                        {
+                            sign = -1;
+                        }
+                        matrix[i, j] *= sign * Math.Pow(10, random.Next(0, 10));
+                        matrix[i, j] = Math.Round(matrix[i, j], 9);
+                    }
+                }
+                return matrix;
+        }
+        
     }
     
     //supporting methods

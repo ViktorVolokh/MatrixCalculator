@@ -8,7 +8,11 @@ class Program
     
     static void Main(string[] args)
     {
-        Matrix matrix1 = new Matrix(2, 2, true);
-        matrix1.GetGaussJordan();
+        Matrix.CreateRandomMatrix(5, 5, true).PrintMatrix();
+        Console.WriteLine();
+        Console.WriteLine();
+        Console.WriteLine();
+        Matrix.CreateRandomMatrix(5, 5, false).PrintMatrix();
+       
     }
 }
